@@ -7,10 +7,7 @@ const getT=()=>{try{return localStorage.arenaToken||''}catch(e){return ''}},putT
 const guest={...save,owned:[...save.owned]};
 const account=window.account={token:'',name:''};
 async function api(path,body){
-  const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(account.token&&{Authorization:'Bearer '+account.token})},body:body&&JSON.stringify(body)});
-  const data=await r.json().catch(()=>({error:'Resposta inválida do servidor.'}));
-  if(!r.ok)throw Object.assign(new Error(data.error),{status:r.status});return data;
-}
+sb_publishable_M73GiL3Ev3UrvE_3ttp18w_NwitN_9N,"https://iadochbpmylcbfqpxvdc.supabase.co"
 function redraw(){
   if(!save.owned.includes(gun))gun=0;
   $('auth').hidden=!!account.token;$('logged').hidden=!account.token;$('who').textContent=`Conectado como ${account.name}. Progresso salvo na conta.`;
