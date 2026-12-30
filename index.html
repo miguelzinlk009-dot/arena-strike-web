@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arena Strike</title>
+<meta name="claude:search" content="Jogo de tiro em primeira pessoa no navegador: modo solo contra bots e partidas online com amigos, no computador e no Android.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#152238;color:#fff;font-family:'Chakra Petch',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block}
+#hud div,#hud pre{position:absolute;text-shadow:0 1px 3px #000;margin:0}
+#hud{position:fixed;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);pointer-events:none}
+#time{top:8px;left:50%;transform:translateX(-50%);font-size:24px}
+#score{top:8px;left:10px}#feed{top:8px;right:10px;text-align:right;font-size:13px;white-space:pre}
+#hp{bottom:12px;left:50%;margin-left:-130px;font-size:30px}#ammo{bottom:12px;left:50%;margin-left:30px;font-size:30px}
+#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:#7fffe0}
+#msg{top:28%;width:100%;text-align:center;font-size:22px}
+#dmg{inset:0;background:radial-gradient(transparent 45%,#f30);opacity:0}
+#menu{position:fixed;inset:0;overflow:auto;background:#152238e8;padding:6vh 24px;z-index:5}
+#menu h1{font-size:clamp(44px,12vw,96px);line-height:.9;margin:0 0 12px;color:#ff8a1f;transform:skewX(-8deg)}
+button{font:700 17px 'Chakra Petch',sans-serif;background:#ff8a1f;color:#152238;border:0;padding:12px 22px;margin:4px 6px 4px 0;cursor:pointer}
+button.alt{background:#35486b;color:#fff}button.sel{outline:3px solid #7fffe0}
+label{display:block;margin:10px 0}pre{font:inherit;line-height:1.5}
+#touch{display:none}#touch button{position:fixed;width:max(48px,14vmin);height:max(48px,14vmin);border-radius:50%;padding:0;font-size:max(11px,2.8vmin);background:#0006;color:#fff;border:2px solid #fff7;margin:0;touch-action:none}
+#touch button.on{background:#ff8a1f}
+#touch [data-k=fire]{width:max(66px,20vmin);height:max(66px,20vmin);background:#ff8a1f99}
+#stick{position:fixed;left:6vmin;bottom:14vmin;width:30vmin;height:30vmin;border:2px solid #fff6;border-radius:50%;touch-action:none}
+#knob{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:#fff6}
+select{font:inherit;padding:8px;margin:0 8px 8px 0}
+#hud #cards{bottom:54px;left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}
+#cards button{width:max(82px,22vmin);margin:0;padding:3px;background:#0b1220b0;color:#fff;border:1px solid #fff5;font-size:11px}
+#cards button.sel{border:2px solid #ffc53d;background:#5a430ab8;outline:0}
+#cards svg{display:block;width:100%;height:max(24px,7vmin)}
+#feed{top:30px!important;left:10px;right:auto!important;text-align:left!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<div id="hud" hidden>
+<div id="dmg"></div><div id="cards"></div><div id="score"></div><div id="time"></div><div id="feed"></div><div id="cross">+</div><div id="msg"></div><div id="hp"></div><div id="ammo"></div>
+</div>
+<div id="touch">
+<div id="stick"><div id="knob"></div></div>
+<button data-k="fire" style="right:5vmin;bottom:18vmin">Tiro</button>
+<button data-k="aim" style="right:27vmin;bottom:30vmin">Mira</button>
+<button data-k="Space" style="right:5vmin;bottom:41vmin">Pulo</button>
+<button data-k="KeyR" style="right:27vmin;bottom:12vmin">Recarga</button>
+<button data-k="KeyC" style="right:44vmin;bottom:8vmin">Agachar</button>
+<button data-k="swap" style="right:5vmin;bottom:58vmin">Arma</button>
+<button data-k="pause" style="right:22vmin;bottom:62vmin">Pausa</button>
+</div>
+<div id="menu">
+<h1>ARENA<br>STRIKE</h1>
+<pre id="info">Todos contra todos: 5 bots, 4 minutos.</pre>
+<div id="opts"><select id="map" aria-label="Mapa"><option value="0">Arena de combate</option><option value="1">Cidade abandonada</option><option value="2">Base militar</option><option value="3">Deserto</option><option value="4">Galpão industrial</option><option value="5">Galpão de treinamento</option></select><select id="mode" aria-label="Modo"><option value="ffa">Todos contra todos</option><option value="tdm">Equipes 3x3</option><option value="train">Treino</option></select><select id="diff" aria-label="Dificuldade"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select><select id="quality" aria-label="Gráficos"><option value="0">Gráficos baixos</option><option value="1" selected>Gráficos médios</option><option value="2">Gráficos altos</option></select></div>
+<div id="guns"></div>
+<label>Sensibilidade <input id="sens" type="range" min="0.3" max="3" step="0.1" value="1"></label>
+<label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<label><input id="assist" type="checkbox" checked> Assistência de mira</label>
+<label>Força da assistência <input id="apower" type="range" min="0.1" max="1" step="0.1" value="0.5"></label>
+<label>Área da assistência <input id="arange" type="range" min="3" max="18" step="1" value="9"></label>
+<label>Distância da assistência <input id="adist" type="range" min="10" max="60" step="5" value="35"></label>
+<label><input id="dyn" type="checkbox" checked> FPS dinâmico</label>
+<label>Música <select id="track"><option value="0">Phonk 1</option><option value="1">Phonk 2</option><option value="2">Phonk 3</option><option value="-1">Desligada</option></select> <input id="mvol" type="range" min="0" max="1" step="0.1" value="0.5" aria-label="Volume da música"></label>
+<button id="play">Jogar</button><button id="quit" class="alt" hidden>Encerrar partida</button>
+<p>WASD mover, corrida automática, Espaço pular, C agachar/deslizar, R recarregar, 1-8 armas, botão direito mirar, Tab placar, Esc pausar.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
+<script src="game.js"></script>
+<script src="gfx.js"></script>
+<script src="chars.js"></script>
+<script src="mats.js"></script>
+<script src="v3.js"></script>
+<script src="menu.js"></script>
+<script src="v4.js"></script>
+<script src="v5.js"></script>
+<script src="v7.js"></script>
+<script src="online.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

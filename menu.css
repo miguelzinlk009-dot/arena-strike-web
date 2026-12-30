@@ -1,0 +1,29 @@
+#menu{display:flex;gap:3vw;padding:max(12px,env(safe-area-inset-top)) 4vw 12px;overflow:hidden;background:linear-gradient(90deg,#07090cee,#07090c88 45%,#07090c00 75%)}
+#menu[hidden]{display:none}
+#side{display:flex;flex-direction:column;justify-content:center;width:min(300px,38vw);flex:none}
+#side h1{font:400 min(58px,12vh,9vw)/.95 'Saira Stencil One','Chakra Petch',sans-serif;color:#f2efe8;margin:0 0 2vh;transform:none;border-left:5px solid #ff7a18;padding-left:12px}
+#side button{background:none;color:#cfd3d8;text-align:left;text-transform:uppercase;font-size:min(19px,4.6vh);padding:min(10px,1.3vh) 14px;margin:0;border-left:3px solid #ffffff22;transition:.2s}
+#side button:hover,#side button.on{color:#fff;border-color:#ff7a18;background:linear-gradient(90deg,#ff7a1855,transparent);transform:translateX(8px)}
+#panels{flex:1;max-width:460px;align-self:center;max-height:100%;overflow-y:auto;touch-action:pan-y}
+#panels section{display:none;background:#0b0e12d9;border-top:2px solid #ff7a18;padding:14px 18px;animation:in .3s ease}
+#panels section.on{display:block}
+#panels pre{white-space:pre-wrap;margin:0 0 8px;font-size:13px}
+#panels h2{margin:0 0 8px;font-size:20px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@media(orientation:portrait){#menu{flex-direction:column;gap:8px;background:linear-gradient(#07090ccc,#07090c33 45%,#07090ccc)}#side{width:auto}#panels{flex:1;min-height:0;align-self:stretch}}
+@media(prefers-reduced-motion:reduce){#panels section{animation:none}}
+/* Celular em pé: placar de armas, vida e munição no alto, longe dos botões */
+@media(orientation:portrait) and (pointer:coarse){#hud #cards{bottom:auto;top:56px}#hud #hp{bottom:auto;top:128px;left:12px;margin:0;font-size:24px}#hud #ammo{bottom:auto;top:128px;left:auto;right:12px;margin:0;font-size:24px}}
+
+/* v8: três opções principais, contas e sala online */
+#side button.main{font-size:min(22px,5vh);color:#07090c;background:#ff7a18;border-left:0;margin:0 0 min(8px,1.2vh);padding:min(14px,1.8vh) 14px}
+#side button.main:hover,#side button.main.on{background:#ffb066;color:#07090c}
+#side button:not(.main){font-size:min(15px,3.6vh);padding:min(7px,.9vh) 14px}
+#panels input,#panels select{font:inherit;padding:10px;margin:0 6px 8px 0;max-width:100%;user-select:text;-webkit-user-select:text;touch-action:auto}
+#panels a.btn{display:inline-block;background:#25d366;color:#07140c;font-weight:700;padding:11px 18px;margin:4px 6px 4px 0;text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #fff2;padding:4px 0;font-size:14px}
+@media(orientation:portrait){#side button:not(.main){display:inline-block;width:auto;font-size:13px;padding:7px 9px}#side button:hover,#side button.on{transform:none}#side h1{font-size:min(40px,7vh)}}
+@media(orientation:landscape) and (max-height:520px){#side h1{display:none}}
+#side{max-height:100%;overflow-y:auto;touch-action:pan-y;justify-content:safe center}#side>*{flex:none}
+@media(orientation:landscape) and (max-height:520px){#side button.main{font-size:14px;padding:8px 10px;margin-bottom:5px}#side button:not(.main){font-size:12px;padding:4px 10px}}
+@media(orientation:landscape) and (max-height:520px){#panels{max-width:56vw}#panels section{padding:8px 10px}#panels h2{font-size:16px;margin-bottom:5px}#panels input,#panels select{font-size:13px;padding:6px;margin:0 4px 5px 0}#panels button,#panels a.btn{font-size:13px;padding:8px 12px}#panels select{max-width:49%}}
